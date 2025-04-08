@@ -20,11 +20,14 @@ function App() {
     setInput("");
 
     try {
-      const res = await fetch("http://localhost:3000/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: input }),
-      });
+      const res = await fetch(
+        "https://langchain-backend-ta5k.onrender.com/chat",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: input }),
+        }
+      );
 
       const data = await res.json();
       const botMessage = { role: "bot", text: data.response };
@@ -50,11 +53,14 @@ function App() {
     setGeminiInput("");
 
     try {
-      const res = await fetch("http://localhost:3000/gemini-chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: geminiInput }),
-      });
+      const res = await fetch(
+        "https://langchain-backend-ta5k.onrender.com/gemini-chat",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: geminiInput }),
+        }
+      );
 
       const data = await res.json();
       const botMessage = { role: "bot", text: data.response };
